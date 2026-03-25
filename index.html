@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>每天一章 | One Chapter A Day</title>
+    <meta name="description" content="Click to view today's scripture in CUV and NIV.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="background-elements">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="header">
+            <h1 class="main-title">每天一章<br><span class="subtitle">One Chapter A Day</span></h1>
+        </header>
+
+        <section class="action-section">
+            <button id="fetch-scripture-btn" class="glass-button">
+                <span class="btn-text">顯示今天經文 (Today's Scripture)</span>
+                <span class="btn-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    </svg>
+                </span>
+            </button>
+        </section>
+
+        <section id="scripture-container" class="scripture-container hidden">
+            <div id="loader" class="loader hidden"></div>
+
+            <div id="scripture-content" class="scripture-content hidden">
+                <h2 id="scripture-reference" class="scripture-reference">Loading...</h2>
+                <div class="translations-grid">
+                    <div class="translation-card cuv-card">
+                        <div class="card-header">
+                            <span class="version-tag">和合本 (CUV)</span>
+                        </div>
+                        <div id="cuv-verses" class="verses-list"></div>
+                    </div>
+
+                    <div class="translation-card niv-card">
+                        <div class="card-header">
+                            <span class="version-tag">NIV</span>
+                        </div>
+                        <div id="niv-verses" class="verses-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-message" class="error-message hidden">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="m15 9-6 6" />
+                    <path d="m9 9 6 6" />
+                </svg>
+                <p>Failed to load scripture. Please try again later.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+
+</html>
